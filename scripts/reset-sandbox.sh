@@ -14,6 +14,7 @@ fi
 echo "Deleting $APP from $NS on $(oc whoami --show-server)"
 oc delete pipelineruns.tekton.dev -n "$NS" -l tekton.dev/pipeline="$APP" --ignore-not-found
 oc delete pipelines.tekton.dev "$APP" -n "$NS" --ignore-not-found
-oc delete all -n "$NS" -l app="$APP" --ignore-not-found
+oc delete all -n "$NS" -l app="$APP" --ignore-not-found 2> >(grep -v deprecated >&2)
 oc delete imagestream "$APP" -n "$NS" --ignore-not-found
-oc get all,pipelines.tekton.dev -n "$NS" -o name
+echo "Left over (should be empty):"
+oc get deployment,service,route,imagestream,pipelines.tekton.dev -n "$NS" -o name | grep "/$APP\$" || true
