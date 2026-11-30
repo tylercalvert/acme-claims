@@ -18,6 +18,8 @@
     </div>
   </header>
 
+  <div class="banner">New: track your claim online and see when you'll be paid.</div>
+
   <main>
     <section class="hero">
       <h1>Look up a claim</h1>
@@ -42,6 +44,7 @@
           <div><dt>Type</dt><dd>{{ claim.type }}</dd></div>
           <div><dt>Filed</dt><dd>{{ claim.filed }}</dd></div>
           <div><dt>Amount</dt><dd>${{ "{:,}".format(claim.amount) }}</dd></div>
+          <div class="eta"><dt>Estimated payment</dt><dd>{{ claim.eta }}</dd></div>
         </dl>
       </div>
       {% else %}
@@ -53,13 +56,14 @@
     <section class="recent">
       <h2>Recent claims</h2>
       <table>
-        <thead><tr><th>Claim</th><th>Type</th><th>Status</th><th class="num">Amount</th></tr></thead>
+        <thead><tr><th>Claim</th><th>Type</th><th>Status</th><th>Estimated payment</th><th class="num">Amount</th></tr></thead>
         <tbody>
           {% for c in claims %}
           <tr>
             <td><a href="/?claim={{ c.id }}">{{ c.id }}</a></td>
             <td>{{ c.type }}</td>
             <td>{{ c.status }}</td>
+            <td>{{ c.eta }}</td>
             <td class="num">${{ "{:,}".format(c.amount) }}</td>
           </tr>
           {% endfor %}

@@ -1,6 +1,6 @@
 :root {
-  --accent: #1f4e8c;
-  --accent-soft: #e6eef8;
+  --accent: #0f766e;
+  --accent-soft: #ddf3ef;
   --ink: #1b2430;
   --muted: #5b6675;
   --line: #dde3ea;
@@ -54,6 +54,16 @@ a { color: var(--accent); }
 }
 
 .pod { opacity: 0.85; font-family: ui-monospace, Menlo, monospace; }
+
+.banner {
+  padding: 10px 32px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+  text-align: center;
+}
+
+.eta dd { color: var(--accent); }
 
 main { max-width: 880px; margin: 0 auto; padding: 32px 24px 48px; }
 

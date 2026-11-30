@@ -5,7 +5,7 @@ import socket
 
 from flask import Flask, abort, jsonify, render_template, request
 
-VERSION = "v1"
+VERSION = "v2"
 POD_NAME = os.environ.get("HOSTNAME", socket.gethostname())
 
 # Fictional sample data.
@@ -22,12 +22,21 @@ CLAIMS = {
                  "status": "Submitted", "filed": "2026-11-21", "amount": 9300},
 }
 
+# v2: estimated payment dates, shown with online claim tracking.
+PAYMENT_ETA = {
+    "CLM-1001": "Dec 4, 2026",
+    "CLM-1002": "Dec 18, 2026",
+    "CLM-1003": "Paid Oct 9, 2026",
+    "CLM-1004": "Jan 8, 2027",
+    "CLM-1005": "Pending review",
+}
+
 app = Flask(__name__)
 application = app  # S2I's gunicorn start looks for `application`
 
 
 def claim_with_id(claim_id):
-    return {"id": claim_id, **CLAIMS[claim_id]}
+    return {"id": claim_id, **CLAIMS[claim_id], "eta": PAYMENT_ETA[claim_id]}
 
 
 @app.route("/")
