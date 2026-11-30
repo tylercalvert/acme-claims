@@ -18,7 +18,7 @@ A small claims-lookup service for a fictional insurer, used to demo OpenShift. I
 
 ## Build and deploy
 
-- **From source:** use the Red Hat Python builder image (S2I). The builder detects `requirements.txt` and starts gunicorn on port 8080.
+- **From source:** use the Red Hat Python builder image (S2I). The builder detects `requirements.txt`, installs it, and runs `app.sh`, which starts gunicorn on port 8080.
 - **From the Dockerfile:** the same app, built on UBI Python 3.12, runs as a non-root user.
 
 In the OpenShift console, use **Import from Git** with this repo's URL. From the CLI:

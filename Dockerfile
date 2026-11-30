@@ -10,4 +10,4 @@ COPY --chown=1001:0 . ./
 
 USER 1001
 EXPOSE 8080
-CMD ["gunicorn", "wsgi", "--bind", "0.0.0.0:8080", "--access-logfile", "-"]
+CMD ["./app.sh"]

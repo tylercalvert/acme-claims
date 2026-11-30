@@ -8,7 +8,7 @@ source scripts/env.sh
 use_local
 
 oc delete -n "$NS" -f k8s/nginx-root.yaml -f k8s/nginx-unprivileged.yaml --ignore-not-found
-oc delete project claims-feature-x --ignore-not-found
+oc delete projects.project.openshift.io claims-feature-x --ignore-not-found
 
 if [[ "${1:-}" == "--rebuild" ]]; then
   oc start-build "$APP" -n "$NS" --commit=main --follow
