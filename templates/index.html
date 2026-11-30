@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acme Insurance · Claims</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">A</span>
+      <span>Acme Insurance <strong>Claims</strong></span>
+    </div>
+    <div class="meta">
+      <span class="version">{{ version }}</span>
+      <span class="pod" title="Pod serving this request">pod {{ pod }}</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Look up a claim</h1>
+      <p>Enter a claim number to see its status.</p>
+      <form method="get" action="/" class="search">
+        <input name="claim" value="{{ query }}" placeholder="CLM-1001" aria-label="Claim number" autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+    </section>
+
+    {% if query %}
+    <section class="result">
+      {% if claim %}
+      <div class="card">
+        <div class="card-head">
+          <h2>{{ claim.id }}</h2>
+          <span class="status">{{ claim.status }}</span>
+        </div>
+        <dl>
+          <div><dt>Policy</dt><dd>{{ claim.policy }}</dd></div>
+          <div><dt>Policyholder</dt><dd>{{ claim.holder }}</dd></div>
+          <div><dt>Type</dt><dd>{{ claim.type }}</dd></div>
+          <div><dt>Filed</dt><dd>{{ claim.filed }}</dd></div>
+          <div><dt>Amount</dt><dd>${{ "{:,}".format(claim.amount) }}</dd></div>
+        </dl>
+      </div>
+      {% else %}
+      <p class="notfound">No claim found for <strong>{{ query }}</strong>.</p>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <section class="recent">
+      <h2>Recent claims</h2>
+      <table>
+        <thead><tr><th>Claim</th><th>Type</th><th>Status</th><th class="num">Amount</th></tr></thead>
+        <tbody>
+          {% for c in claims %}
+          <tr>
+            <td><a href="/?claim={{ c.id }}">{{ c.id }}</a></td>
+            <td>{{ c.type }}</td>
+            <td>{{ c.status }}</td>
+            <td class="num">${{ "{:,}".format(c.amount) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>API: <a href="/api/claims">/api/claims</a> · Health: <a href="/health">/health</a></footer>
+</body>
+</html>

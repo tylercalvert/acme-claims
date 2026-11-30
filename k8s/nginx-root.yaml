@@ -1,0 +1,25 @@
+# The official nginx image, asking to run as root the way it would on a
+# standalone Docker host. OpenShift's default restricted-v2 policy refuses it.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-root
+  labels:
+    app: nginx-root
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx-root
+  template:
+    metadata:
+      labels:
+        app: nginx-root
+    spec:
+      containers:
+      - name: nginx
+        image: docker.io/library/nginx:1.27
+        ports:
+        - containerPort: 80
+        securityContext:
+          runAsUser: 0

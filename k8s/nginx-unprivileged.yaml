@@ -1,0 +1,45 @@
+# The same web server, built to run as a non-root user on port 8080.
+# Runs unchanged under the default restricted-v2 policy.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-unprivileged
+  labels:
+    app: nginx-unprivileged
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx-unprivileged
+  template:
+    metadata:
+      labels:
+        app: nginx-unprivileged
+    spec:
+      containers:
+      - name: nginx
+        image: docker.io/nginxinc/nginx-unprivileged:1.27
+        ports:
+        - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-unprivileged
+spec:
+  selector:
+    app: nginx-unprivileged
+  ports:
+  - port: 8080
+    targetPort: 8080
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: nginx-unprivileged
+spec:
+  to:
+    kind: Service
+    name: nginx-unprivileged
+  port:
+    targetPort: 8080
