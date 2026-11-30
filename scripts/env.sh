@@ -34,6 +34,18 @@ use_sandbox() {
   NS=$(oc project -q)
 }
 
+# Production-style settings for an app deployment: health checks on /health,
+# two replicas, and a short pause before a pod stops so the router takes it
+# out of rotation first (no dropped requests during a rollout).
+tune_deployment() {
+  local app=$1
+  oc set probe deployment "$app" -n "$NS" --readiness --liveness \
+    --get-url=http://:8080/health --initial-delay-seconds=3
+  oc patch deployment "$app" -n "$NS" -p \
+    "{\"spec\":{\"template\":{\"spec\":{\"containers\":[{\"name\":\"$app\",\"lifecycle\":{\"preStop\":{\"sleep\":{\"seconds\":5}}}}]}}}}"
+  oc scale deployment "$app" -n "$NS" --replicas=2
+}
+
 # Pick the cluster from the first argument: local or sandbox.
 use_target() {
   case "${1:-}" in

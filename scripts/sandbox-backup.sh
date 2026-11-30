@@ -21,9 +21,7 @@ if ! oc get deployment "$APP" -n "$NS" >/dev/null 2>&1; then
   oc expose deployment "$APP" -n "$NS" --port=8080
   oc expose service "$APP" -n "$NS"
   oc label deployment,service,route,imagestream "$APP" -n "$NS" $(tr , ' ' <<<"$LABELS") --overwrite
-  oc set probe deployment "$APP" -n "$NS" --readiness --liveness \
-    --get-url=http://:8080/health --initial-delay-seconds=3
-  oc patch deployment "$APP" -n "$NS" -p '{"spec":{"progressDeadlineSeconds":60}}'
+  tune_deployment "$APP"
 
   oc get pipelines.tekton.dev s2i-python-deployment -n openshift -o json \
     | jq --arg app "$APP" --arg repo "$REPO" --arg image "$IMAGE" '{

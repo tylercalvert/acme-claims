@@ -44,8 +44,7 @@ if ! oc get deployment "$APP" -n "$NS" >/dev/null 2>&1; then
   oc new-app -n "$NS" "python:3.12-ubi9~$REPO" --name="$APP"
   oc expose service "$APP" -n "$NS"
 fi
-oc set probe deployment "$APP" -n "$NS" --readiness --liveness \
-  --get-url=http://:8080/health --initial-delay-seconds=3
+tune_deployment "$APP"
 
 echo "==> Waiting for the first build and rollout"
 oc wait "builds.build.openshift.io/$APP-1" -n "$NS" --for=jsonpath='{.status.phase}'=Complete --timeout=10m
