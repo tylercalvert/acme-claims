@@ -5,8 +5,16 @@ import socket
 
 from flask import Flask, abort, jsonify, render_template, request
 
-VERSION = "v2"
+VERSION = "v3"
 POD_NAME = os.environ.get("HOSTNAME", socket.gethostname())
+
+# v3: claims come from the new claims API, which needs its URL configured.
+CLAIMS_API_URL = os.environ.get("CLAIMS_API_URL")
+if not CLAIMS_API_URL:
+    raise RuntimeError(
+        "CLAIMS_API_URL is not set. v3 reads claims from the new claims API; "
+        "add CLAIMS_API_URL to the deployment's environment."
+    )
 
 # Fictional sample data.
 CLAIMS = {
@@ -68,7 +76,7 @@ def get_claim(claim_id):
 
 @app.route("/health")
 def health():
-    return jsonify(status="ok", version=VERSION, pod=POD_NAME)
+    return jsonify(status="ok", version=VERSION, pod=POD_NAME, claims_api=CLAIMS_API_URL)
 
 
 if __name__ == "__main__":
